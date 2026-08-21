@@ -1,116 +1,191 @@
-# Resume Filter
+# 📄 Resume Screener
 
-A local web application for screening resumes against your criteria using DeepSeek AI.
+> **AI-powered resume screening in minutes, not hours.** Screen resumes against your criteria using DeepSeek's intelligent language model—no brittle keyword matching, just smart evaluation.
 
-## Features
+[![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Node.js](https://img.shields.io/badge/node-v16+-green.svg)](https://nodejs.org/)
+[![DeepSeek](https://img.shields.io/badge/powered%20by-DeepSeek-blue.svg)](https://deepseek.com)
 
-- **Criteria Filters**: Industry, Role, Company Background, Years of Experience
-- **Multiple Upload Methods**: Individual files, multiple files, or entire folders
-- **AI-Powered Evaluation**: Uses Claude API for intelligent resume matching
-- **Clear Results**: Match/No match verdicts with reasoning for each candidate
-- **Summary Statistics**: Total, matched, not matched, and failed counts
+---
 
-## Prerequisites
+## ✨ Features
 
-- Node.js (v16 or higher) - [Download](https://nodejs.org/)
-- DeepSeek API Key - [Get one](https://platform.deepseek.com/)
+🎯 **Smart Filtering**
+- Filter by Industry, Role, Company Background, Years of Experience
+- Each criterion is optional—use only what you need
+- AI evaluates resumes holistically, not just keywords
 
-## Setup Instructions
+📂 **Flexible Resume Upload**
+- Upload individual files or multiple at once
+- Drag entire folders to screen all resumes inside
+- Supports PDF, DOCX, and TXT formats
 
-### 1. Install Dependencies
+⚡ **Instant Results**
+- See which candidates match your criteria
+- Get clear explanations for each verdict
+- View summary counts at a glance
 
+🚀 **Fast & Affordable**
+- Uses DeepSeek API for cost-effective screening
+- Runs entirely on your local machine
+- No cloud storage, your data stays private
+
+---
+
+## 🎬 Quick Start
+
+### Prerequisites
+- **Node.js** v16+ ([Download](https://nodejs.org/))
+- **DeepSeek API Key** ([Get free key](https://platform.deepseek.com/))
+
+### 1️⃣ Clone or Download
+```bash
+git clone https://github.com/liang6328-pixel/20260815_HW2.git
+cd 20260815_HW2
+```
+
+### 2️⃣ Install Dependencies
 ```bash
 npm install
 ```
 
-### 2. Set Up API Key
-
-Create a `.env` file in the project root (or use the existing `.env.example` as a template):
-
+### 3️⃣ Set Up API Key
+Create `.env` file in the project root:
 ```bash
 cp .env.example .env
 ```
 
 Edit `.env` and add your DeepSeek API key:
-
 ```
-DEEPSEEK_API_KEY=sk-de...your-key-here...
+DEEPSEEK_API_KEY=sk-your-key-here
 ```
 
-### 3. Start the Application
-
+### 4️⃣ Start the App
 ```bash
 npm start
 ```
 
-The app will start on `http://localhost:3000`
+Open **http://localhost:3000** in your browser. That's it! 🎉
 
-Open your browser and navigate to that URL. You should see the Resume Filter interface.
+---
 
-## How to Use
+## 📖 How to Use
 
-1. **Select Criteria** (optional): Use the dropdown filters at the top to specify:
-   - Industry
-   - Role/Position Level
-   - Company Background
-   - Years of Experience
-   
-   Leave any filter set to "Any" to skip that criterion.
+### Step 1: Set Criteria (Optional)
+Use the filter dropdowns at the top:
+- **Industry**: AI, Telecommunication, IT, Media, Retail, or Others
+- **Role**: VP, Director, Manager, Sales, or Others
+- **Company**: AWS, Google, Microsoft, IBM, OpenAI, etc.
+- **Experience**: 1–5 yrs, 5–10 yrs, 10–15 yrs, 15+ yrs
 
-2. **Upload Resumes**: Choose one of two methods:
-   - **Individual/Multiple Files**: Click "Select Resume Files" and choose one or more files
-   - **Entire Folder**: Click "Select Folder" and choose a directory containing resumes
-   
-   Supported formats: PDF, DOCX, TXT
+Leave filters set to "Any" to skip them.
 
-3. **Evaluate**: Click the "Evaluate Resumes" button
+### Step 2: Upload Resumes
+Choose one method:
+- **Single/Multiple Files**: Click "Select Resume Files"
+- **Entire Folder**: Click "Select Folder" to batch upload
 
-4. **Review Results**: The app will display:
-   - Match/No Match badge for each resume
-   - A 1-2 sentence explanation of why the candidate matched or didn't match
-   - Summary counts at the top
+Supported formats: **PDF • DOCX • TXT**
 
-## How It Works
+### Step 3: Evaluate
+Click **"Evaluate Resumes"** and watch the magic happen.
 
-1. **Text Extraction**: The app extracts text from PDF, DOCX, and TXT files
-2. **AI Evaluation**: Each resume is sent to DeepSeek API along with your selected criteria
-3. **Intelligent Matching**: DeepSeek evaluates the resume and provides a structured verdict
-4. **Results Display**: Results are shown with match status and reasoning
+### Step 4: Review Results
+See for each candidate:
+- ✅ **Match** or ❌ **No Match** badge
+- 💡 Brief explanation of why
+- 📊 Summary: Total, Matched, Not Matched, Failed
 
-## File Support
+---
 
-- **PDF**: Full text extraction from PDF documents
-- **DOCX**: Extracts text from Word documents
-- **TXT**: Plain text files
+## 🛠 Tech Stack
 
-Files that fail to parse are marked with an error in the results.
+| Component | Technology |
+|-----------|-----------|
+| **Frontend** | HTML5, CSS3, Vanilla JavaScript |
+| **Backend** | Node.js, Express.js |
+| **AI** | DeepSeek API (deepseek-chat) |
+| **Text Extraction** | pdf-parse, mammoth |
+| **File Upload** | Multer |
 
-## Troubleshooting
+---
 
-### "API Key not found" error
-- Make sure you created a `.env` file with your DeepSeek API key
-- Verify the key is correct (starts with `sk-de-`)
+## 📂 What Gets Evaluated
+
+The AI evaluates each resume against **all selected criteria**:
+- ✓ Does the candidate work in the specified industry?
+- ✓ Does their role match your level?
+- ✓ Have they worked at the right companies?
+- ✓ Do they have sufficient years of experience?
+
+If you select criteria, **all must align**. If you leave filters as "Any," candidates pass.
+
+---
+
+## 🔒 Privacy & Security
+
+✅ Resumes are sent **only to DeepSeek's API** for evaluation  
+✅ **No data stored locally** beyond your session  
+✅ **No tracking**, no analytics, no logging  
+✅ API key kept safe in `.env` (never committed to git)  
+
+---
+
+## ⚙️ Troubleshooting
+
+### "API Key is invalid"
+- Verify key in DeepSeek console at https://platform.deepseek.com/api_keys
+- Ensure account has credits/balance
+- Regenerate the key if needed
 
 ### Files fail to parse
-- Ensure files are in a supported format (PDF, DOCX, TXT)
-- PDFs with images or complex layouts may not extract text properly
-- Try converting to a simpler format if extraction fails
+- Ensure files are PDF, DOCX, or TXT
+- PDFs with complex layouts may need conversion
+- Try a different format if one fails
 
-### Application won't start
-- Verify Node.js is installed: `node --version`
-- Check that port 3000 is not already in use
-- Try: `npm install` again to ensure all dependencies are installed
+### Port 3000 already in use
+- Change port in `server.js` line 9: `const PORT = 3001;`
+- Then restart: `npm start`
 
-## Supported Models
+### Can't find Node.js
+- Install from https://nodejs.org/
+- Verify: `node --version`
 
-The application uses `deepseek-chat` for resume evaluation. You can modify the model in `server.js` line 16 if needed.
+---
 
-## Privacy
+## 📋 File Support
 
-- Resumes are only sent to DeepSeek's API for evaluation
-- No data is stored locally or persisted beyond your session
-- Each evaluation is independent
+| Format | Support | Notes |
+|--------|---------|-------|
+| **PDF** | ✅ Full | Scanned PDFs may have issues |
+| **DOCX** | ✅ Full | Word documents, all versions |
+| **TXT** | ✅ Full | Plain text, UTF-8 preferred |
 
-## License
+---
 
-This project is provided as-is for personal use.
+## 🚀 Next Steps
+
+- **Customize**: Edit filter options in `public/index.html`
+- **Change Model**: Use `deepseek-coder` in `server.js` for code-focused evals
+- **Deploy**: Host on Heroku, Railway, or Render (requires backend hosting)
+- **Extend**: Add database storage, email notifications, etc.
+
+---
+
+## 📝 License
+
+MIT License — Use freely, modify as needed.
+
+---
+
+## 🤝 Contributing
+
+Found a bug or have a feature idea? Feel free to open an issue or submit a PR!
+
+---
+
+**Made with ❤️ using DeepSeek AI**
+
+[⭐ Star this repo if it's useful!](https://github.com/liang6328-pixel/20260815_HW2)
+
+[📘 Read the full docs](https://github.com/liang6328-pixel/20260815_HW2/wiki)
