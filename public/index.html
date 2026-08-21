@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Resume Filter</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>Resume Filter</h1>
+        <p>Screen resumes against your criteria using AI</p>
+      </header>
+
+      <main>
+        <!-- Criteria Filters -->
+        <section class="filters-section">
+          <h2>Filter Criteria</h2>
+          <div class="filters-grid">
+            <div class="filter-group">
+              <label for="industry">Industry:</label>
+              <select id="industry">
+                <option value="Any">Any</option>
+                <option value="AI">AI</option>
+                <option value="Telecommunication">Telecommunication</option>
+                <option value="Information Technology">
+                  Information Technology
+                </option>
+                <option value="Media">Media</option>
+                <option value="Retail">Retail</option>
+                <option value="Others">Others</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <label for="role">Role:</label>
+              <select id="role">
+                <option value="Any">Any</option>
+                <option value="VP">VP</option>
+                <option value="Director">Director</option>
+                <option value="Manager">Manager</option>
+                <option value="Sales">Sales</option>
+                <option value="Others">Others</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <label for="companyBackground">Company Background:</label>
+              <select id="companyBackground">
+                <option value="Any">Any</option>
+                <option value="AWS">AWS</option>
+                <option value="Google">Google</option>
+                <option value="Microsoft">Microsoft</option>
+                <option value="IBM">IBM</option>
+                <option value="OpenAI">OpenAI</option>
+                <option value="Alibaba">Alibaba</option>
+                <option value="Tencent">Tencent</option>
+                <option value="ByteDance">ByteDance</option>
+                <option value="Others">Others</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <label for="yearsOfExperience">Years of Experience:</label>
+              <select id="yearsOfExperience">
+                <option value="Any">Any</option>
+                <option value="1–5 years">1–5 years</option>
+                <option value="5–10 years">5–10 years</option>
+                <option value="10–15 years">10–15 years</option>
+                <option value=">15 years">&gt;15 years</option>
+              </select>
+            </div>
+          </div>
+        </section>
+
+        <!-- Resume Upload -->
+        <section class="upload-section">
+          <h2>Upload Resumes</h2>
+          <div class="upload-controls">
+            <div class="upload-group">
+              <label for="fileUpload">Select Resume Files:</label>
+              <input
+                type="file"
+                id="fileUpload"
+                multiple
+                accept=".pdf,.docx,.txt"
+              />
+              <p class="file-help">Supported: PDF, DOCX, TXT</p>
+            </div>
+
+            <div class="upload-group">
+              <label for="folderUpload">Select Folder:</label>
+              <input
+                type="file"
+                id="folderUpload"
+                webkitdirectory
+                mozdirectory
+              />
+              <p class="file-help">All resumes in folder will be included</p>
+            </div>
+          </div>
+
+          <div class="file-list">
+            <h3>Loaded Resumes (<span id="fileCount">0</span>)</h3>
+            <ul id="fileListUL"></ul>
+          </div>
+        </section>
+
+        <!-- Submit Button -->
+        <section class="submit-section">
+          <button id="submitBtn" class="submit-btn">
+            Evaluate Resumes
+          </button>
+        </section>
+
+        <!-- Results -->
+        <section id="resultsSection" class="results-section" style="display: none">
+          <h2>Results</h2>
+
+          <div class="summary">
+            <div class="summary-item">
+              <span class="label">Total Loaded:</span>
+              <span class="value" id="totalCount">0</span>
+            </div>
+            <div class="summary-item">
+              <span class="label">Matched:</span>
+              <span class="value matched" id="matchedCount">0</span>
+            </div>
+            <div class="summary-item">
+              <span class="label">Not Matched:</span>
+              <span class="value not-matched" id="notMatchedCount">0</span>
+            </div>
+            <div class="summary-item">
+              <span class="label">Failed:</span>
+              <span class="value failed" id="failedCount">0</span>
+            </div>
+          </div>
+
+          <div id="resultsList" class="results-list"></div>
+        </section>
+
+        <!-- Loading Spinner -->
+        <div id="loadingSpinner" class="loading-spinner" style="display: none">
+          <div class="spinner"></div>
+          <p>Evaluating resumes...</p>
+        </div>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
